@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Empire Flippers Marketplace API</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+  <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #fafbfc;
+      color: #24292e;
+    }
+
+    .swagger-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .api-header {
+      background: #1b1f23;
+      color: white;
+      padding: 20px 30px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    .api-header h1 {
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .api-header h1 span {
+      background: #2d7aff;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 14px;
+    }
+
+    .api-url {
+      background: #0d1117;
+      padding: 12px 20px;
+      border-radius: 6px;
+      margin: 15px 0;
+      font-family: monospace;
+      color: #7ee787;
+    }
+
+    .endpoint-card {
+      background: white;
+      border: 1px solid #e1e4e8;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+
+    .endpoint-method {
+      display: inline-block;
+      padding: 6px 12px;
+      background: #2d7aff;
+      color: white;
+      font-weight: 600;
+      font-size: 14px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    .endpoint-path {
+      font-family: monospace;
+      font-size: 16px;
+      font-weight: 600;
+      color: #0366d6;
+      margin-left: 15px;
+    }
+
+    .endpoint-header {
+      padding: 20px;
+      background: #f6f8fa;
+      border-bottom: 1px solid #e1e4e8;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .section-title {
+      padding: 15px 20px;
+      background: #f6f8fa;
+      border-bottom: 1px solid #e1e4e8;
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    .param-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .param-table th {
+      text-align: left;
+      padding: 12px 20px;
+      background: #f6f8fa;
+      font-weight: 600;
+      border-bottom: 1px solid #e1e4e8;
+    }
+
+    .param-table td {
+      padding: 12px 20px;
+      border-bottom: 1px solid #eaeef2;
+    }
+
+    .response-example {
+      background: #0d1117;
+      padding: 20px;
+      overflow-x: auto;
+      font-family: monospace;
+      font-size: 13px;
+      color: #e6edf3;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+
+    .response-example pre {
+      margin: 0;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    .json-key { color: #ff7b72; }
+    .json-string { color: #7ee787; }
+    .json-number { color: #79c0ff; }
+    .json-boolean { color: #ffa657; }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      background: #e1e4e8;
+    }
+
+    .listings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .listing-card {
+      background: white;
+      border: 1px solid #e1e4e8;
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .listing-card h3 {
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #0366d6;
+    }
+
+    .listing-meta {
+      font-size: 13px;
+      color: #586069;
+      margin-bottom: 12px;
+    }
+
+    .listing-price {
+      font-size: 20px;
+      font-weight: 700;
+      color: #2d7aff;
+    }
+
+    .curl-command {
+      background: #0d1117;
+      color: #e6edf3;
+      padding: 12px 20px;
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 13px;
+      margin: 10px 0;
+      position: relative;
+    }
+
+    .copy-button {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #2d7aff;
+      color: white;
+      border: none;
+      padding: 4px 12px;
+      border-radius: 4px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="swagger-container">
+    <!-- Header -->
+    <div class="api-header">
+      <h1>Empire Flippers Marketplace API <span>v1</span></h1>
+      <p>Programmatic access to Empire Flippers marketplace listings and configuration data</p>
+      <div class="api-url">Base URL: https://api.empireflippers.com/api/v1/</div>
+    </div>
+
+    <!-- Status Bar -->
+    <div style="background: #fff5b1; border: 1px solid #f9c513; border-radius: 6px; padding: 12px 20px; margin-bottom: 20px;">
+      <strong>🔐 Authentication:</strong> No authentication required •
+      <strong>⏱️ Rate Limit:</strong> 1 request/second •
+      <strong>📦 Format:</strong> JSON •
+      <strong>📊 Listings:</strong> <%= @listings&.count || 0 %> loaded
+    </div>
+
+    <!-- ENDPOINT: Listings -->
+    <div class="endpoint-card">
+      <div class="endpoint-header">
+        <span class="endpoint-method">GET</span>
+        <span class="endpoint-path">/listings/list</span>
+        <span style="margin-left: auto; color: #586069;">Returns all publicly visible listings</span>
+      </div>
+
+      <!-- Parameters Table -->
+      <div class="section-title">📋 Query Parameters</div>
+      <table class="param-table">
+        <thead><tr><th>Parameter</th><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>page</td><td>integer</td><td>Page number for pagination (default: 1)</td></tr>
+          <tr><td>limit</td><td>integer</td><td>Number per page (default: 20, max: 100)</td></tr>
+          <tr><td>q</td><td>string</td><td>Full-text search query</td></tr>
+          <tr><td>listing_status</td><td>string</td><td>"For Sale", "Sold"</td></tr>
+          <tr><td>listing_price_from</td><td>integer</td><td>Minimum price in USD</td></tr>
+          <tr><td>listing_price_to</td><td>integer</td><td>Maximum price in USD</td></tr>
+        </tbody>
+      </table>
+
+      <!-- cURL Example -->
+      <div class="section-title">🔧 cURL Example</div>
+      <div class="curl-command">
+        curl -X GET "https://api.empireflippers.com/api/v1/listings/list?page=1&listing_status=For%20Sale&limit=2"
+        <button class="copy-button" onclick="copyToClipboard(this)">Copy</button>
+      </div>
+
+      <!-- Response -->
+      <div class="section-title">📦 Response (200 OK) - Live Data</div>
+      <div class="response-example">
+        <pre><%= JSON.pretty_generate(@raw_response) rescue "// Waiting for API response..." %></pre>
+      </div>
+    </div>
+
+    <!-- ENDPOINT: Config -->
+    <div class="endpoint-card">
+      <div class="endpoint-header">
+        <span class="endpoint-method">GET</span>
+        <span class="endpoint-path">/ef-config</span>
+        <span style="margin-left: auto; color: #586069;">Returns configuration options</span>
+      </div>
+
+      <div class="curl-command">
+        curl -X GET "https://api.empireflippers.com/api/v1/ef-config"
+        <button class="copy-button" onclick="copyToClipboard(this)">Copy</button>
+      </div>
+    </div>
+
+    <!-- ENDPOINT: Recommendations -->
+    <div class="endpoint-card">
+      <div class="endpoint-header">
+        <span class="endpoint-method">GET</span>
+        <span class="endpoint-path">/listings/recommendations</span>
+      </div>
+
+      <div class="section-title">📋 Query Parameters</div>
+      <table class="param-table">
+        <tr><td>id <span style="background: #f97583; color: white; padding: 2px 8px; border-radius: 12px;">required</span></td><td>string</td><td>Internal UUID of the listing</td></tr>
+      </table>
+
+      <div class="curl-command">
+        curl -X GET "https://api.empireflippers.com/api/v1/listings/recommendations?id=abc-123"
+        <button class="copy-button" onclick="copyToClipboard(this)">Copy</button>
+      </div>
+    </div>
+
+    <!-- Listings Preview -->
+    <div class="endpoint-card">
+      <div class="endpoint-header">
+        <span class="endpoint-method">PREVIEW</span>
+        <span class="endpoint-path">/listings/preview</span>
+        <span style="margin-left: auto; color: #586069;">Sample of current listings</span>
+      </div>
+
+      <div class="listings-grid">
+        <% if @listings.present? && @listings.any? %>
+          <% @listings.first(3).each do |listing| %>
+            <div class="listing-card">
+              <h3>Listing #<%= listing['listing_number'] || 'N/A' %></h3>
+              <div class="listing-meta">
+                Status: <%= listing['listing_status'] || 'For Sale' %>
+              </div>
+              <div class="listing-price">
+                $<%= number_with_delimiter(listing['listing_price'].to_i) rescue 'N/A' %>
+              </div>
+              <div style="margin-top: 8px; font-size: 12px; color: #586069;">
+                Monthly Profit: $<%= number_with_delimiter(listing['average_monthly_net_profit'].to_i) rescue 'N/A' %>
+              </div>
+            </div>
+          <% end %>
+        <% else %>
+          <div style="grid-column: 1/-1; text-align: center; padding: 40px; color: #586069;">
+            No listings available
+          </div>
+        <% end %>
+      </div>
+
+      <!-- Debug Info -->
+      <div style="background: #f6f8fa; padding: 16px; border-top: 1px solid #e1e4e8; font-size: 12px;">
+        <strong>🔍 Debug:</strong> @listings.class: <%= @listings.class %> |
+        @listings.count: <%= @listings.respond_to?(:count) ? @listings.count : 'N/A' %> |
+        First item class: <%= @listings.first.class if @listings.respond_to?(:first) && @listings.first %>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function copyToClipboard(button) {
+      const text = button.parentElement.textContent.replace('Copy', '').trim();
+      navigator.clipboard.writeText(text);
+      button.textContent = '✅ Copied!';
+      setTimeout(() => button.textContent = 'Copy', 2000);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+#Sidekiq-Scheduler for scheduled tasks
+
+:concurrency: 5
+:queues:
+  - default
+  - mailers
+
+:schedule:
+  fetch_empire_flippers_listings:
+    cron: '0 0 * * *' # Every day at midnight
+    class: FetchListingsJob
+    queue: default
+    description: "Fetch listings from Empire Flippers API"
